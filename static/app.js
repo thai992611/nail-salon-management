@@ -63,7 +63,7 @@ function openEditor(b) {
     editId = b ? b.id : null;
     $('editorTitle').textContent = b ? '予約編集' : '新規予約';
     $('error').textContent = '';
-    const values = b || { customer: '', staff_id: staff[0] ? .id, day: $('month').value === localDate().slice(0, 7) ? localDate() : $('month').value + '-01', start: '10:00', duration: 60, service: 'ワンカラー', price: 4480, status: '予約済' };
+    const values = b || { customer: '', staff_id: staff.length > 0 ? staff[0].id : "", day: $('month').value === localDate().slice(0, 7) ? localDate() : $('month').value + '-01', start: '10:00', duration: 60, service: 'ワンカラー', price: 4480, status: '予約済' };
     for (const k of['customer', 'staff_id', 'day', 'start', 'duration', 'service', 'price', 'status']) form.elements[k].value = values[k];
     dialog.showModal()
 }
