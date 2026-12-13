@@ -38,7 +38,7 @@ async function refresh() {
         body.replaceChildren();
         for (const b of rows) {
             const tr = el('tr');
-            for (const v of[b.day + ' ' + b.start + ' / ' + b.duration + '分', b.customer, b.staff_name, b.service, yen(b.price)]) tr.append(el('td', v));
+            for (const v of[new Date(b.day + 'T00:00:00+09:00').toLocaleDateString('ja-JP', {year:'numeric', month:'long', day:'numeric', weekday:'short', timeZone:'Asia/Tokyo'}) + ' ' + b.start' / ' + b.duration + '分', b.customer, b.staff_name, b.service, yen(b.price)]) tr.append(el('td', v));
             const cell = el('td');
             cell.append(el('span', b.status, 'status ' + (b.status === '完了' ? 'done' : b.status === 'キャンセル' ? 'cancel' : '')));
             tr.append(cell);
