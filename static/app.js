@@ -49,6 +49,7 @@ async function refresh() {
 for (const v of [jpDate + ' ' + b.start + ' / ' + b.duration + '分', b.customer, b.staff_name, b.service, yen(b.price)]) {
     tr.append(el('td', v));
 }
+            const cell = el('td');
             cell.append(el('span', b.status, 'status ' + (b.status === '完了' ? 'done' : b.status === 'キャンセル' ? 'cancel' : '')));
             tr.append(cell);
             const op = el('td'),
