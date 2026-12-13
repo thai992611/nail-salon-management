@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salon Note | 予約・売上管理</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <div><span class="eyebrow">SALON NOTE / PORTFOLIO</span>
+            <h1>予約・売上管理</h1>
+            <p>ネイルサロンの業務を、ひとつの画面で。</p>
+        </div><span class="tag">DEMO • 架空データ</span>
+    </header>
+    <main>
+        <div class="toolbar"><label>対象月 <input type="month" id="month"></label><button id="new">＋ 新規予約</button></div>
+        <section class="cards" aria-label="売上指標">
+            <article><small>月間売上（完了分）</small><strong id="revenue">—</strong></article>
+            <article><small>月間予約件数</small><strong id="bookings">—</strong></article>
+            <article><small>施術完了件数</small><strong id="completed">—</strong></article>
+            <article><small>平均客単価</small><strong id="average">—</strong></article>
+        </section>
+        <section class="panel">
+            <div class="sectionhead">
+                <h2>スタッフ別売上</h2><span id="today"></span>
+            </div>
+            <div id="bars"></div>
+        </section>
+        <section class="panel">
+            <div class="sectionhead">
+                <h2>予約一覧</h2>
+                <div class="filters"><select id="staffFilter" aria-label="スタッフ絞り込み">
+                        <option value="">全スタッフ</option>
+                    </select><select id="statusFilter" aria-label="ステータス絞り込み">
+                        <option value="">全ステータス</option>
+                        <option>予約済</option>
+                        <option>施術中</option>
+                        <option>完了</option>
+                        <option>キャンセル</option>
+                    </select></div>
+            </div>
+            <p id="notice" role="status"></p>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>日付・時間</th>
+                            <th>お客様</th>
+                            <th>担当</th>
+                            <th>メニュー</th>
+                            <th>金額</th>
+                            <th>状態</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </section>
+        <footer>個人開発プロジェクト / Python・SQLite・JavaScript　|　ローカルデモ専用</footer>
+    </main>
+    <dialog id="editor">
+        <form id="bookingForm">
+            <div class="sectionhead">
+                <h2 id="editorTitle">新規予約</h2><button type="button" class="secondary" id="close">閉じる</button>
+            </div>
+            <div class="fields"><label>お客様名<input required name="customer" maxlength="80"></label><label>担当スタッフ<select
+                        name="staff_id" required id="staffEdit"></select></label><label>予約日<input type="date" name="day"
+                        required></label><label>開始時刻<input type="time" name="start" required min="10:00"
+                        max="22:45"></label><label>施術時間（分）<input type="number" name="duration" min="15" max="240"
+                        step="15" required></label><label>メニュー<input name="service" required
+                        maxlength="80"></label><label>金額（円）<input name="price" type="number" min="0" max="1000000"
+                        required></label><label>状態<select name="status">
+                        <option>予約済</option>
+                        <option>施術中</option>
+                        <option>完了</option>
+                        <option>キャンセル</option>
+                    </select></label></div>
+            <p id="error" role="alert"></p><button type="submit">保存する</button>
+        </form>
+    </dialog>
+    <script src="/app.js"></script>
+</body>
+
+</html>
