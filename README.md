@@ -1,38 +1,70 @@
-# Salon Note — ネイルサロン予約・売上管理システム
+Salon Note — ネイルサロン予約・売上管理システム
 
-個人開発ポートフォリオ / PMO・BrSE・IT職向け
+プロジェクト概要
 
-## 日本語
-ネイルサロンの予約情報を一元管理し、担当者の予約重複を防止し、施術完了分の売上を可視化するローカルWebアプリケーションです。データはすべて架空です。
+ネイルサロンの予約管理業務の効率化および売上データの可視化を目的としたWebアプリケーションです。
 
-### 実行方法
-Python 3.10以上（外部ライブラリ不要）。フォルダを解凍し、ターミナルでフォルダに移動します。
+デモサイト
 
-```sh
-python app.py
-```
-Windowsで `python` が使えない場合は `py app.py`、Macであれば `python3 app.py` を試してください。
-ブラウザで http://127.0.0.1:8000 を開きます。停止は Ctrl+C。
-初回に `data/salon.db` が自動作成され、サンプル予約が投入されます。
+https://nail-salon-management.onrender.com/
 
-```sh
+※ 無料ホスティングサービスを利用しているため、初回アクセス時に時間がかかる場合があります。
+
+開発背景
+
+店舗運営における予約管理、担当者の予約重複防止、売上集計などの業務課題をもとにした個人学習プロジェクトです。
+
+主な機能
+
+* 予約登録・編集・キャンセル
+* 担当スタッフ別予約管理
+* 予約時間の重複チェック
+* 営業時間チェック
+* 予約情報の検索・絞り込み
+* 月間売上集計
+* スタッフ別売上分析
+* 平均客単価の算出
+
+使用技術
+
+分類 技術
+Frontend HTML / CSS / JavaScript
+Backend Python
+Database SQLite
+Version Control GitHub
+Deployment Render
+
+システム構成
+
+ブラウザ → Webサーバー（Python）→ データベース（SQLite）
+
+プロジェクトドキュメント
+
+* 要件定義書
+* 基本設計書
+* WBS
+* 課題管理表
+* テスト仕様書
+
+ローカル実行方法
+
+1. リポジトリをダウンロード
+2. Python 3.10以上をインストール
+3. ターミナルで python app.py を実行
+4. ブラウザで http://127.0.0.1:8000 にアクセス
+
+テスト実行
+
 python -m unittest discover -s tests -v
-```
-自動テストを実行するコマンドです。既存データを削除せず、独立した一時DBでテストします。
 
-### 主な機能
-- 予約登録・編集・キャンセル（履歴保持）
-- 同一担当者の時間重複チェック、営業時間チェック
-- 対象月・担当者・状態による予約の絞り込み
-- 月間売上、予約件数、完了件数、平均客単価、担当別売上
-- SQLiteによるデータ永続化
+今後の改善予定
 
-### ドキュメント
-`docs/01_要件定義書.md`、`02_基本設計書.md`、`03_WBS.csv`、`04_課題管理表.csv`、`05_テスト仕様書.csv`、`06_面接準備.md`。
-WBSと課題管理表はポートフォリオ用の計画・例示であり、実際の企業案件の実績ではありません。
+* ログイン・認証機能
+* スタッフのシフト管理
+* カレンダー形式の予約管理
+* 売上レポートの出力
+* データバックアップ機能
 
-## Tiếng Việt
-Dự án mô phỏng quản lý lịch hẹn và doanh thu salon nail. Dùng Python, SQLite, HTML/CSS/JavaScript thuần. Không cần cài thư viện ngoài. Giải nén, mở terminal tại thư mục dự án, chạy `python app.py`, truy cập địa chỉ trên bằng Chrome/Edge/Safari trên máy tính. Dữ liệu mẫu được tạo tự động theo tháng chạy ứng dụng. Thử thêm lịch, sửa trạng thái thành 完了 và kiểm tra doanh thu tăng; đặt hai lịch trùng giờ cho cùng nhân viên để thấy thông báo lỗi. Chọn キャンセル để hủy lịch nhưng giữ lịch sử.
+備考
 
-### Giới hạn
-Chỉ dùng demo trên máy cá nhân, chưa có đăng nhập, phân quyền, mã hóa đường truyền, sao lưu tự động, tích hợp Hot Pepper, quản lý ca làm hay triển khai production. Không dùng dữ liệu thật của khách. Không tuyên bố là hệ thống đã triển khai tại doanh nghiệp. Mã nguồn được tạo với hỗ trợ AI; người ứng tuyển cần tự chạy, đọc hiểu, chỉnh sửa và mô tả chính xác phần việc mình thực hiện trước khi đưa vào CV.
+本システムは学習・ポートフォリオを目的としたデモアプリケーションです。AIによる開発支援を活用しています。掲載データは架空のものであり、実際の顧客情報は使用していません。認証機能は未実装であり、無料ホスティング環境ではデータが初期化される場合があります。
